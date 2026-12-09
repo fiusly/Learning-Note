@@ -1,0 +1,261 @@
+{
+  "main": {
+    "id": "b0bf2cb906be27ca",
+    "type": "split",
+    "children": [
+      {
+        "id": "cd1b73f2f73f895d",
+        "type": "tabs",
+        "dimension": 81.16760828625236,
+        "children": [
+          {
+            "id": "f47ba42d8f4c6316",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "AI Security/Paper Review/GAZELLE-A Low Latency Framework for Secure Neural Network Inference.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "GAZELLE-A Low Latency Framework for Secure Neural Network Inference"
+            }
+          },
+          {
+            "id": "ed49108e4c6513f4",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "AI Security/Paper Review/Cheetah-Lean and Fast Secure Two-Party Deep Neural Network Inference.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Cheetah-Lean and Fast Secure Two-Party Deep Neural Network Inference"
+            }
+          },
+          {
+            "id": "b5f3046644f80bf7",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "AI Security/Paper Review/ABY3-A Mixed Protocol Framework for Machine Learning.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "ABY3-A Mixed Protocol Framework for Machine Learning"
+            }
+          }
+        ],
+        "currentTab": 2
+      },
+      {
+        "id": "e124ad7da415691f",
+        "type": "tabs",
+        "dimension": 18.832391713747647,
+        "children": [
+          {
+            "id": "33446fce8ff29b19",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "关系图谱"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "19e7aa4790d9c6b1",
+    "type": "split",
+    "children": [
+      {
+        "id": "89ceb973e290bad9",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "d5506d586ea9ce2e",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "36712952eb649b18",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "da109c26eb32395b",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "书签"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 200
+  },
+  "right": {
+    "id": "eb81d2c1a2f00c60",
+    "type": "split",
+    "children": [
+      {
+        "id": "279f989b9b9d30b6",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "d478224a40a66386",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Multimodel LLM/Foundation/MLLM阶段及简述原理.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "反向链接"
+            }
+          },
+          {
+            "id": "74d092d42b3f1ab3",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Multimodel LLM/Foundation/MLLM阶段及简述原理.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "出链"
+            }
+          },
+          {
+            "id": "7a871f56c19a5e74",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "0b2d37b6ee7a30ff",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "添加笔记属性"
+            }
+          },
+          {
+            "id": "2eea40541fc6e6d8",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "Multimodel LLM/Foundation/MLLM阶段及简述原理.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "大纲"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": false,
+      "daily-notes:打开/创建今天的日记": false,
+      "templates:插入模板": false,
+      "command-palette:打开命令面板": false,
+      "bases:新建数据库": false,
+      "obsidian-git:Open Git source control": false
+    }
+  },
+  "active": "33446fce8ff29b19",
+  "lastOpenFiles": [
+    "AI Security/Paper Review/ABY3-A Mixed Protocol Framework for Machine Learning.md",
+    "未命名.canvas",
+    "AI Security/Paper Review/MPCACHE-MPC-Friendly KV Cache Eviction  For Efficient Private LLM Inference.md",
+    "AI Security/Paper Review/SEAF-Secure Evaluation on Activation Functions with Dynamic Precision for  Secure Two-Party Inference.md",
+    "AI Security/Paper Review/Quantization+Selectioon方向KV Cache文章分析.md",
+    "AI Security/Paper Review/KVCache Management.md",
+    "AI Security/Paper Review/GAZELLE-A Low Latency Framework for Secure Neural Network Inference.md",
+    "AI Security/Paper Review/DELPHI-A Cryptographic Inference Service for Neural Networks.md",
+    "AI Security/Paper Review/Cheetah-Lean and Fast Secure Two-Party Deep Neural Network Inference.md",
+    "AI Security/Paper Review/Note.md",
+    "AI Security/Paper Review/WEEK GOAL.md",
+    "AI Security/Foundation/MLLM阶段及简述原理.md",
+    "leetcode",
+    "未命名.md",
+    "欢迎.md",
+    "Agent",
+    "AI Security/Foundation",
+    "AI Security/Paper Review",
+    "AI Security"
+  ]
+}

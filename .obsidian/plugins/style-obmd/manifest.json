@@ -1,0 +1,11 @@
+{
+	"id": "style-obmd",
+	"name": "Style Obmd",
+	"version": "1.0.1",
+	"minAppVersion": "1.1.0",
+	"description": "Add customizable colors to highlights and bold text, with commands to convert styled Markdown to inline HTML.",
+	"author": "penyt",
+	"authorUrl": "https://github.com/penyt",
+	"fundingUrl": "https://www.buymeacoffee.com/penyt",
+	"isDesktopOnly": false
+}
