@@ -14,12 +14,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "AI Security/Experiment/reverse_proxy_in_wsl.md",
+                "file": "AI Security/Experiment/MPCACHE/MPCACHE实验.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "reverse_proxy_in_wsl"
+              "title": "MPCACHE实验"
             }
           },
           {
@@ -235,18 +235,22 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "f47ba42d8f4c6316",
+  "active": "364af11eec844409",
   "lastOpenFiles": [
-    "AI Security/Experiment/vscode_proxy_in_wsl.md",
-    "AI Security/Experiment/reverse_proxy_in_wsl.md",
-    "AI Security/Experiment/MPCache-Plan.md",
-    "AI Security/Experiment/MPCache-Codex.md",
+    "AI Security/Experiment/MPCACHE/MPCACHE实验.md",
+    "AI Security/Paper Review/ABY3-A Mixed Protocol Framework for Machine Learning.md",
+    "AI Security/Paper Review/Cheetah-Lean and Fast Secure Two-Party Deep Neural Network Inference.md",
+    "AI Security/Experiment/MPCACHE/MPCache-Plan.md",
+    "AI Security/Experiment/MPCACHE/MPCache-Codex.md",
+    "AI Security/Experiment/MPCACHE/未命名",
+    "AI Security/Experiment/note/vscode_proxy_in_wsl.md",
+    "AI Security/Experiment/MPCACHE",
+    "AI Security/Experiment/note",
+    "AI Security/Experiment/note/reverse_proxy_in_wsl.md",
     "AI Security/Paper Review/MPCACHE-MPC-Friendly KV Cache Eviction  For Efficient Private LLM Inference.md",
     "AI Security/Experiment",
     "AI Security/新建文件夹",
     "AI Security/Paper Review/GAZELLE-A Low Latency Framework for Secure Neural Network Inference.md",
-    "AI Security/Paper Review/Cheetah-Lean and Fast Secure Two-Party Deep Neural Network Inference.md",
-    "AI Security/Paper Review/ABY3-A Mixed Protocol Framework for Machine Learning.md",
     "Pasted image 20261211205309.png",
     "Pasted image 20261211205155.png",
     "Pasted image 20261211205253.png",
