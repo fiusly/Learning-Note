@@ -295,3 +295,59 @@ void dispatchOp(..., mlir::Operation &op, ...) {
 }
 ```
 假设当前指令是pphlo.greater，dispatch会依次匹配算子类型，当匹配到GreaterOp时，casted就具有GreaterOp类型，根据C++函数重载规则，调用的就是当前宏生成的execute()函数。
+
+pphlo_executor.cc中的宏生成了execute()函数，在basic_binary.cc中的宏生成了Greater()函数，前者的函数体需要调用后者核心函数，void execute中：
+```C++
+kernel::hlo::Greater(
+            sctx,
+            lookupValue(sscope, op.getLhs(), opts),
+            lookupValue(sscope, op.getRhs(), opts)
+        )
+```
+指定了接下来调用kernel::hlo命名空间中的Greater()函数，所以需要找到Greater函数定义，位于kernel/hlo/basic_binary.cc中的宏定义：
+```C++
+'''
+DEFINE中NAME表示需要生成的函数名称
+HalFcn表示函数内部需要调用的HAL层函数
+'''
+#define SIMPLE_BINARY_KERNEL_DEFN(==🟡NAME, HalFcn==)           \
+  spu::Value NAME(SPUContext *ctx, const spu::Value &lhs, \
+                  const spu::Value &rhs) {                \
+    SPU_ENFORCE(!lhs.isComplex() && !rhs.isComplex());    \
+    return HalFcn(ctx, lhs, rhs);                         \
+  }
+  
+  SIMPLE_BINARY_KERNEL_DEFN(Greater, hal::greater)
+```
+宏展开后生成了：
+```C++
+namespace spu::kernel::hlo {
+    spu::Value Greater(
+        SPUContext *ctx,
+        const spu::Value &lhs,
+        const spu::Value &rhs
+    ) {
+        SPU_ENFORCE(!lhs.isComplex() && !rhs.isComplex());
+        return hal::greater(ctx, lhs, rhs);
+    }
+}
+```
+调用hal::greater(ctx, lhs, rhs)，位于kernel/hal/polymorphic.cc中：
+```C++
+Value greater(SPUContext* ctx, const Value& x, const Value& y) {
+  SPU_TRACE_HAL_DISP(ctx, x, y);
+  SPU_ENFORCE(x.shape() == y.shape());
+  return less(ctx, y, x);
+}
+```
+所以忽略宏和辅助函数来看，实际就是提前编写好三个C++函数（void execute、spu::Value Greater、Value greater） ，它们之间就是普通的函数调用关系。C++在头文件声明（.h文件）和命名空间中让编译器无需搜索.cc文件即可将函数和文件联系起来。
+polymorphic.cc文件中会针对不同数据类型提供不同的数学运算接口，例如对于输入为整数和浮点数会分别调用i_less和f_less算子，最终比较的操作调用ring.cc中_less()函数执行最高位提取即可。
+
+## 运算是怎么进入MPC协议的？其中的调用过程是什么？
+msb进入MPC协议层，在ring.cc中有对_msb()的宏定义：
+```C++
+IMPL_UNARY_OP(_msb)
+```
+
+
+
