@@ -186,3 +186,63 @@ HAL底层提供不同MPC的实现，在项目初始化时3pc.json中指定了pro
 hal::greater(ctx, x, y);
 ```
 不同的ctx可以对应不同MPC协议实现，因此更换MPC协议无需修改MPCache的上层算法代码。
+
+Millionaire.py文件
+millionaire文件演示了以ABY3协议展开，数据从明文输入、秘密分享、安全比较、秘密分享结果到明文恢复的完整过程。
+
+millionaire.py中使用compare()：
+```Python
+@ppd.device("SPU")
+def compare(x, y):
+    return jnp.maximum(x, y)
+```
+@ppd.device("SPU")是Python的装饰器语法，在功能上等价于：
+```Python
+def compare(x, y):
+    return jnp.maximum(x, y)
+
+compare = ppd.device("SPU")(compare)
+```
+compare函数被重新包装，所有原compare(x, y)实际上调用的是SPU包装后的对象，这是自动化操作的起点，前面import spu.utils.distributed as ppd，ppd为模块名，所以这里对应distributed中的device函数，在distributed中：
+```Python
+from .distributed_impl import (
+    RPC,
+    PYU,
+    SPU,
+    Framework,
+    init,
+    device,
+    get,
+    ...
+)
+```
+实际调用的是distributed_impl.device()，device类中：
+```Python
+def __call__(self, fn: Callable, *comp_args, **comp_kwargs):
+        """Device as a decorator, convert a pyfunc to a device function"""
+        return self.compile(fn, *comp_args, **comp_kwargs)
+```
+通过call()调用了SPU.compile()判断当前使用的机器学习框架：
+```Python
+if _FRAMEWORK == Framework.EXP_TF:
+            return SPU.TensorFlowFunction(self, fn, copts)
+        elif _FRAMEWORK == Framework.JAX:
+            return SPU.JaxFunction(self, fn, static_argnums, copts)
+        elif _FRAMEWORK == Framework.EXP_TORCH:
+            return SPU.TorchFunction(self, fn, copts)
+```
+由于millionaire中默认使用了JAX，则返回JaxFunction，原来compare函数变成了一个SPU.JaxFunction对象，JaxFunctio类call：
+```Python
+def __call__(self, *args, **kwargs):
+            args, kwargs = self.device._place_arguments(*args, **kwargs)
+
+            executable, args_flat, out_tree = self._compile_jax_func(
+                self.pyfunc, self.static_argnums, self.copts, *args, **kwargs
+            )
+```
+先执行device类的place_arguments()检查输入数据是否位于当前计算设备，并在需要时进行设备转换，return tree_map()会遍历输入参数，对每个设备对象执行：
+```Python
+Device.move(obj, self)
+```
+由于原compare(x, y)中x,y都来自PYU，目标设备为SPU，因此device.move()根据映射表TRANS_KERNELS获取Device.TRANS_KERNELS[PYU, SPU]，最终return到PYU2SPU函数。
+

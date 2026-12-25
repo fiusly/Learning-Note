@@ -6,7 +6,6 @@
       {
         "id": "cd1b73f2f73f895d",
         "type": "tabs",
-        "dimension": 80.67632850241546,
         "children": [
           {
             "id": "f47ba42d8f4c6316",
@@ -28,12 +27,15 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "AI Security/Paper Review/Cheetah-Lean and Fast Secure Two-Party Deep Neural Network Inference.md",
+                "file": "AI Security/Experiment/MPCACHE/SPU-Quick Start.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Cheetah-Lean and Fast Secure Two-Party Deep Neural Network Inference"
+              "title": "SPU-Quick Start"
             }
           },
           {
@@ -50,24 +52,8 @@
               "title": "ABY3-A Mixed Protocol Framework for Machine Learning"
             }
           }
-        ]
-      },
-      {
-        "id": "31bb46da8d24986f",
-        "type": "tabs",
-        "dimension": 19.32367149758454,
-        "children": [
-          {
-            "id": "364af11eec844409",
-            "type": "leaf",
-            "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "关系图谱"
-            }
-          }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -235,11 +221,12 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "364af11eec844409",
+  "active": "ed49108e4c6513f4",
   "lastOpenFiles": [
+    "AI Security/Experiment/MPCACHE/SPU-Quick Start.md",
     "AI Security/Experiment/MPCACHE/MPCACHE实验.md",
-    "AI Security/Paper Review/ABY3-A Mixed Protocol Framework for Machine Learning.md",
     "AI Security/Paper Review/Cheetah-Lean and Fast Secure Two-Party Deep Neural Network Inference.md",
+    "AI Security/Paper Review/ABY3-A Mixed Protocol Framework for Machine Learning.md",
     "AI Security/Experiment/MPCACHE/MPCache-Plan.md",
     "AI Security/Experiment/MPCACHE/MPCache-Codex.md",
     "AI Security/Experiment/MPCACHE/未命名",
